@@ -1,0 +1,3 @@
+com\example\studentdashboard\model\Student.class
+com\example\studentdashboard\controller\StudentController.class
+com\example\studentdashboard\StudentDashboardApplication.class

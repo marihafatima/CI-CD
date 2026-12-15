@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentSpace | Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">S</span><span>StudentSpace</span></div>
+        <div class="side-label">WORKSPACE</div>
+        <a class="nav-link active" href="/"><span>▦</span> Overview</a>
+        <div class="side-note">
+            <div class="note-icon">✦</div>
+            <strong>Stay on top of progress</strong>
+            <p>Keep your student records organised in one simple place.</p>
+        </div>
+        <div class="sidebar-bottom">SPRING BOOT DEMO<br><span>Local student dashboard</span></div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1>Student dashboard</h1></div>
+            <div class="avatar">AD</div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <div class="welcome-tag">YOUR CLASSROOM, SIMPLIFIED</div>
+                <h2>Good things happen<br>when everything is <em>organised.</em></h2>
+                <p>Manage your student list, add new learners and keep details close at hand.</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-card">✦<br><small>LEARN<br>GROW<br>ACHIEVE</small></div></div>
+        </section>
+
+        <div class="stats">
+            <div class="stat-card"><div class="stat-icon purple">♙</div><div class="stat-label">TOTAL STUDENTS</div><div class="stat-number" th:text="${studentCount}">3</div><div class="stat-foot">Students in your list</div></div>
+            <div class="stat-card"><div class="stat-icon green">✓</div><div class="stat-label">RECORDS</div><div class="stat-number">Active</div><div class="stat-foot">Your dashboard is ready</div></div>
+            <div class="stat-card"><div class="stat-icon orange">⌁</div><div class="stat-label">MANAGEMENT</div><div class="stat-number">Simple</div><div class="stat-foot">Add or remove students</div></div>
+        </div>
+
+        <div class="content-grid">
+            <section class="panel roster">
+                <div class="panel-heading"><div><div class="eyebrow">YOUR CLASS</div><h3>Student directory</h3></div><span class="count-pill" th:text="${studentCount} + ' students'">3 students</span></div>
+                <div th:if="${success}" class="alert success" th:text="${success}"></div>
+                <div th:if="${error}" class="alert error" th:text="${error}"></div>
+                <div class="student-list" th:if="${!#lists.isEmpty(students)}">
+                    <div class="student-row" th:each="student,iter : ${students}">
+                        <div class="student-avatar" th:text="${#strings.substring(student.name,0,1)}">A</div>
+                        <div class="student-info"><strong th:text="${student.name}">Student name</strong><span th:text="${student.email}">email@example.com</span></div>
+                        <span class="course-chip" th:text="${student.course}">Course</span>
+                        <form th:action="@{/students/delete}" method="post" class="delete-form">
+                            <input type="hidden" name="id" th:value="${student.id}">
+                            <button class="delete-btn" type="submit" title="Remove student" aria-label="Remove student">×</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="empty-state" th:if="${#lists.isEmpty(students)}">No students yet. Add your first student using the form.</div>
+                <div class="list-footer">Showing all <span th:text="${studentCount}">3</span> student records</div>
+            </section>
+
+            <section class="panel add-panel">
+                <div class="eyebrow">NEW RECORD</div>
+                <h3>Add a student</h3>
+                <p class="form-intro">Fill in the details below to add someone to your directory.</p>
+                <form th:action="@{/students}" method="post" class="student-form">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" placeholder="e.g. Ananya Patel" required maxlength="80">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" placeholder="ananya@example.com" required maxlength="120">
+                    <label for="course">Course</label>
+                    <select id="course" name="course" required>
+                        <option value="" disabled selected>Select a course</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Data Science</option>
+                        <option>Business Administration</option>
+                        <option>Design</option>
+                    </select>
+                    <button class="submit-btn" type="submit">Add student <span>→</span></button>
+                </form>
+                <div class="privacy-note"><span>✧</span> Demo data is stored in memory and resets when the app restarts.</div>
+            </section>
+        </div>
+        <footer>Made for learning · Powered by Spring Boot</footer>
+    </main>
+</div>
+</body>
+</html>
